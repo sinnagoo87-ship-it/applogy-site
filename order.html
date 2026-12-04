@@ -119,6 +119,8 @@
       <div class="grp">5kg</div>
       <label class="popt"><input type="radio" name="prod" value="5kg 23과"><span class="nm">한입 <i>(소과)</i><small>23과 내외</small></span><b></b></label>
       <label class="popt"><input type="radio" name="prod" value="5kg 16과"><span class="nm">한아름 <i>(대과)</i><small>16과 내외</small></span><b></b></label>
+      <div class="grp">사과즙</div>
+      <label class="popt"><input type="radio" name="prod" value="사과즙 100포"><span class="nm">사과즙 <i>(120ml)</i><small>100포</small></span><b></b></label>
     </div>
     <div class="code">
       <label for="code">할인코드 <span class="opt">(있으신 분만)</span></label>
@@ -161,6 +163,12 @@
       <div class="cap">한손(중과) · 두 단 38과 내외 (10kg)</div>
       <img src="detail_box32.jpg" alt="한아름 사과를 받침 한 단에 담은 모습" loading="lazy">
       <div class="cap">한아름(대과) · 한 단 16과 내외 (5kg) · 두 단 32과 내외 (10kg)</div>
+    </section>
+    <section>
+      <h2>사과즙</h2>
+      <p>부모님이 농사지은 청송 사과로 만든 사과즙입니다. 사과 100%이고 색소·방부제·설탕을 넣지 않았습니다. 청송의 HACCP 인증 공장(남청송식품)에서 짜서 담았습니다.</p>
+      <img src="detail_juice.jpg" alt="청송 사과즙 상자와 120ml 파우치" loading="lazy">
+      <div class="cap">120ml 파우치 100포 한 상자 · 55,000원 (택배비 포함)</div>
     </section>
     <section>
       <h2>이런 것은 흠이 아닙니다</h2>
@@ -272,7 +280,7 @@
   var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSe7wc5ruX4WOOcMSOmp_wO76ank-y2NPBCp7QYcK3JOICDZqg/formResponse';
   var E = { oname:'entry.986738315', ophone:'entry.744559782', rname:'entry.652672960', rphone:'entry.847154553',
             addr:'entry.333321816', qty:'entry.1858910001', memo:'entry.2123096425' };
-  var PRICES = { '10kg 46과': 49000, '10kg 38과': 69000, '10kg 32과': 79000, '5kg 23과': 29000, '5kg 16과': 45000 };
+  var PRICES = { '10kg 46과': 49000, '10kg 38과': 69000, '10kg 32과': 79000, '5kg 23과': 29000, '5kg 16과': 45000, '사과즙 100포': 55000 };
   // 할인코드: 코드 글자는 소스에 두지 않고 해시만 둔다. tag는 장부 메모에 붙는 표시.
   var CODESET = {
     3355984641: { tag: '이웃', msg: '이웃 특가가 적용되었습니다. 한입(소과) 10kg·5kg이 할인됩니다.',
@@ -287,7 +295,7 @@
                   d: { '10kg 46과': 46000, '10kg 38과': 66000, '10kg 32과': 76000, '5kg 23과': 26000, '5kg 16과': 42000 } }
   };
   function today(){ var t = new Date(Date.now() + 9 * 3600000); return t.toISOString().slice(0, 10); } // 한국 날짜
-  var NAMES = { '46과': '한입', '23과': '한입', '38과': '한손', '32과': '한아름', '16과': '한아름' };
+  var NAMES = { '46과': '한입', '23과': '한입', '38과': '한손', '32과': '한아름', '16과': '한아름', '100포': '120ml 100포' };
   var PRICE = 49000, PROD = '10kg 46과', MAXQ = 10, CUR = null;
   var $ = function(id){ return document.getElementById(id); };
   var qty = 1, zip = '';
