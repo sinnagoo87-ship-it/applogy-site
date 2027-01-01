@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>APPLOGY 청송사과(부사) 주문</title>
-<meta property="og:title" content="APPLOGY 청송사과(부사) · 5kg 28,000원부터 / 10kg 49,000원부터 (택배비 포함)">
+<meta property="og:title" content="APPLOGY 청송사과(부사) · 5kg 26,000원부터 / 10kg 43,000원부터 (택배비 포함)">
 <meta property="og:description" content="부모님이 직접 농사지은 청송사과(부사). 여기서 바로 주문하세요.">
 <meta property="og:image" content="https://applogy.kr/order_hero.jpg">
 <meta property="og:type" content="website">
@@ -112,10 +112,9 @@
     <div class="k">부모님이 직접 농사지은</div>
     <h1>청송사과(부사)</h1>
     <div class="pick" role="radiogroup" aria-label="상품 선택">
-      <div class="note" id="cut" hidden style="margin:0 0 6px;color:var(--red);font-weight:700">한손·한아름, 한입 5kg을 1월 31일까지 할인합니다</div>
       <div class="grp">10kg</div>
       <label class="popt"><input type="radio" name="prod" value="10kg 46과" checked><span class="nm">한입 <i>(소과)</i><small>46과 내외</small></span><b></b></label>
-      <label class="popt"><input type="radio" name="prod" value="10kg 38과"><span class="nm">한손 <i>(중과)</i><small>38과 내외<span id="hs" hidden> · 12/31까지 특가</span></small></span><b></b></label>
+      <label class="popt"><input type="radio" name="prod" value="10kg 38과"><span class="nm">한손 <i>(중과)</i><small>38과 내외</small></span><b></b></label>
       <label class="popt"><input type="radio" name="prod" value="10kg 32과"><span class="nm">한아름 <i>(대과)</i><small>32과 내외</small></span><b></b></label>
       <div class="grp">5kg</div>
       <label class="popt"><input type="radio" name="prod" value="5kg 23과"><span class="nm">한입 <i>(소과)</i><small>23과 내외</small></span><b></b></label>
@@ -281,21 +280,17 @@
   var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSe7wc5ruX4WOOcMSOmp_wO76ank-y2NPBCp7QYcK3JOICDZqg/formResponse';
   var E = { oname:'entry.986738315', ophone:'entry.744559782', rname:'entry.652672960', rphone:'entry.847154553',
             addr:'entry.333321816', qty:'entry.1858910001', memo:'entry.2123096425' };
-  var PRICES = { '10kg 46과': 49000, '10kg 38과': 65000, '10kg 32과': 75000, '5kg 23과': 28000, '5kg 19과': 34000, '5kg 16과': 42500, '사과즙 100포': 55000 };
-  // 할인 기간은 END까지. 지나면 할인 전 가격으로 돌아간다. (Apps Script 두 곳의 가격표도 같은 날짜로 바뀐다)
-  var END = '2027-01-31', DC = today() <= END, YEAR = today() <= '2026-12-31';
-  if (!DC) { PRICES['10kg 38과'] = 69000; PRICES['10kg 32과'] = 79000; PRICES['5kg 23과'] = 29000; PRICES['5kg 19과'] = 36000; PRICES['5kg 16과'] = 45000; }
-  // 할인 직전에 실제로 받던 가격. until까지만 줄을 그어 보여 준다.
-  var WAS = { '10kg 38과': { p: 64000, until: '2026-12-31' }, '10kg 32과': { p: 79000, until: '2027-01-15' }, '5kg 23과': { p: 29000, until: '2027-01-15' },
-              '5kg 19과': { p: 36000, until: '2027-01-15' }, '5kg 16과': { p: 45000, until: '2027-01-15' } };
-  // 기간 특가: until(한국 날짜)까지 기본 가격 대신 p. 할인코드가 더 싸면 코드 가격.
-  var SALE = { '10kg 38과': { p: 60000, until: '2026-12-31', tag: '특가' } };
-  var FR = DC ? { '10kg 46과': 44000, '10kg 38과': YEAR ? 57000 : 62000, '10kg 32과': 72000, '5kg 23과': 26000, '5kg 19과': 33000, '5kg 16과': 41500 }
-              : { '10kg 46과': 44000, '10kg 38과': 64000, '10kg 32과': 74000, '5kg 23과': 26000, '5kg 19과': 33000, '5kg 16과': 42000 };
+  // 2027-01-01 저녁 인하. 바꿀 때는 Apps Script 두 곳(order_watch.gs, order_mom_view.gs)의 CHANGES도 같이 바꾼다.
+  var PRICES = { '10kg 46과': 43000, '10kg 38과': 50000, '10kg 32과': 62000, '5kg 23과': 26000, '5kg 19과': 31000, '5kg 16과': 37000, '사과즙 100포': 55000 };
+  // 할인 직전에 실제로 받던 가격 { p, until }. until까지만 줄을 그어 보여 준다.
+  var WAS = {};
+  // 기간 특가 { p, until, tag }: until(한국 날짜)까지 기본 가격 대신 p. 할인코드가 더 싸면 코드 가격.
+  var SALE = {};
+  var FR = { '10kg 46과': 41000, '10kg 38과': 48000, '10kg 32과': 60000, '5kg 23과': 25000, '5kg 19과': 30000, '5kg 16과': 36000 };
   // 할인코드: 코드 글자는 소스에 두지 않고 해시만 둔다. tag는 장부 메모에 붙는 표시.
   var CODESET = {
     3355984641: { tag: '이웃', msg: '이웃 특가가 적용되었습니다. 한입(소과) 10kg·5kg이 할인됩니다.',
-                  d: { '10kg 46과': 45000, '5kg 23과': 26000 } },
+                  d: { '10kg 46과': 42000, '5kg 23과': 25000 } },
     2501639351: { tag: '친구', msg: '친구 할인이 적용되었습니다.',
                   d: FR },
     173294773: { tag: '야구부', msg: '야구부 할인이 적용되었습니다.',
@@ -307,7 +302,7 @@
   };
   function today(){ var t = new Date(Date.now() + 9 * 3600000); return t.toISOString().slice(0, 10); } // 한국 날짜
   var NAMES = { '46과': '한입', '23과': '한입', '38과': '한손', '19과': '한손', '32과': '한아름', '16과': '한아름', '100포': '120ml 100포' };
-  var PRICE = 49000, PROD = '10kg 46과', MAXQ = 10, CUR = null;
+  var PRICE = 43000, PROD = '10kg 46과', MAXQ = 10, CUR = null;
   var $ = function(id){ return document.getElementById(id); };
   var qty = 1, zip = '';
 
@@ -319,7 +314,6 @@
   function tagOf(k){ var c = code(k), s = sale(k); return c && (!s || c < s) ? CUR.tag : s ? SALE[k].tag : ''; }
   function hash(t){ var h = 5381; for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h; }
   var radios = document.getElementsByName('prod');
-  $('cut').hidden = !DC; $('hs').hidden = !YEAR;
   function paint(){                              // 상품별 가격 표시와 합계를 다시 그림
     Array.prototype.forEach.call(radios, function(r){
       var b = r.parentNode.querySelector('b'); b.textContent = '';
